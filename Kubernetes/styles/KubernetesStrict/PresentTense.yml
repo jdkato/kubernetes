@@ -1,0 +1,22 @@
+# Describe what happens, not what will happen. Use another tense only when
+# the meaning needs it.
+extends: existence
+message: "Use the present tense instead of '%s', unless the meaning needs it."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-present-tense
+level: suggestion
+ignorecase: true
+tokens:
+  - will
+  - won't
+  - "'ll"
+
+tests:
+  - name: fires
+    input: |
+      This command will start a proxy.
+    want: |
+      1:14:KubernetesStrict.PresentTense:Use the present tense instead of 'will', unless the meaning needs it.
+  - name: clean
+    input: |
+      This command starts a proxy.
+    want: ""

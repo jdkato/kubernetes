@@ -1,0 +1,24 @@
+Kubernetes is MIT licensed; see LICENSE.
+
+The rules enforce the Kubernetes documentation style guide. Each rule
+restates its guidance in the package's own words and links to the section
+it comes from. Source and terms:
+
+  - The Kubernetes Authors, "Documentation Style Guide"
+    (https://kubernetes.io/docs/contribute/style/style-guide/) and
+    "Documentation Content Guide"
+    (https://kubernetes.io/docs/contribute/style/content-guide/), from the
+    kubernetes/website repository
+    (https://github.com/kubernetes/website), licensed under the Creative
+    Commons Attribution 4.0 International License (CC BY 4.0,
+    https://creativecommons.org/licenses/by/4.0/; see
+    https://github.com/kubernetes/website/blob/main/LICENSE). The word
+    list, the Latin abbreviations, the examples of idioms, the words that
+    assume understanding, and the do and don't examples used in rule tests
+    and fixtures are adapted from the guide. Changes were made: the
+    guidance is restated, and lists are extended with terms of the same
+    kind.
+
+Kubernetes is a registered trademark of The Linux Foundation. This package
+is not endorsed by or affiliated with the Kubernetes project, SIG Docs, the
+Cloud Native Computing Foundation, or The Linux Foundation.

@@ -1,0 +1,20 @@
+# A term being defined is set in italics, not in quotation marks.
+extends: existence
+message: "Italicize the term being defined in '%s' instead of quoting it."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-italics-to-define-or-introduce-new-terms
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:a|an|the) ["“][\w -]{1,30}["”] (?:is|are|means|refers to)\b'
+
+tests:
+  - name: fires
+    input: |
+      A "cluster" is a set of nodes.
+    want: |
+      1:1:Kubernetes.NewTerms:Italicize the term being defined in 'A "cluster" is' instead of quoting it.
+  - name: clean
+    input: |
+      A _cluster_ is a set of nodes.
+    want: ""

@@ -1,0 +1,28 @@
+# Kubernetes and Docker are always capitalized in prose. Host names, paths,
+# and commands such as dockerd or docker-compose are left alone.
+extends: substitution
+message: "Capitalize '%s': not '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#kubernetes-io-word-list
+level: warning
+ignorecase: false
+action:
+  name: replace
+swap:
+  '(?<![\w./@#:-])kubernetes(?![\w/-]|\.\w)': Kubernetes
+  '(?<![\w./@#:-])docker(?![\w/-]|\.\w)': Docker
+
+tests:
+  - name: fires
+    input: |
+      Install kubernetes and docker on each node.
+    want: |
+      1:9:Kubernetes.Capitalization:Capitalize 'Kubernetes': not 'kubernetes'.
+      1:24:Kubernetes.Capitalization:Capitalize 'Docker': not 'docker'.
+  - name: names and paths
+    input: |
+      Pull from docker.io, read kubernetes.io/docs, and see kubernetes-sigs and dockerd.
+    want: ""
+  - name: clean
+    input: |
+      Install Kubernetes and Docker on each node.
+    want: ""

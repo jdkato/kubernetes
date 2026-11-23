@@ -1,0 +1,26 @@
+# Words that date the page. A feature that is new today is not new in a
+# few months; name the version instead.
+extends: existence
+message: "'%s' will go out of date. Name the version, or drop it."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#avoid-statements-that-will-soon-be-out-of-date
+level: warning
+ignorecase: true
+tokens:
+  - currently
+  - in the current (?:version|release)
+  - (?:the|this|a) new (?:features?|functionality|capabilit(?:y|ies)|releases?|versions?)
+  - (?:the|this) new [A-Z]\w+ (?:feature|API|field|option|flag|controller)
+  - brand[- ]new
+
+tests:
+  - name: fires
+    input: |
+      In the current version, the new Federation feature is currently in Beta.
+    want: |
+      1:1:Kubernetes.Dated:'In the current version' will go out of date. Name the version, or drop it.
+      1:25:Kubernetes.Dated:'the new Federation feature' will go out of date. Name the version, or drop it.
+      1:55:Kubernetes.Dated:'currently' will go out of date. Name the version, or drop it.
+  - name: clean
+    input: |
+      In version 1.4, the Federation feature is in Beta. Create a new cluster.
+    want: ""

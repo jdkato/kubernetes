@@ -1,0 +1,49 @@
+# Headings in the page body use sentence case. Front matter titles use title
+# case and are not checked.
+extends: capitalization
+message: "Use sentence case for the heading '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#headings
+level: warning
+scope: heading & ~heading.h1
+match: $sentence
+indicators:
+  - ':'
+exceptions:
+  # API kinds, singular and plural.
+  - '(?:APIService|CSIDriver|CSINode|CertificateSigningRequest|ClusterRole|ClusterRoleBinding|ConfigMap|ControllerRevision|CronJob|CustomResourceDefinition|DaemonSet|Deployment|EndpointSlice|Endpoints|Event|ExecAction|HorizontalPodAutoscaler|Ingress|IngressClass|Job|Lease|LimitRange|MutatingWebhookConfiguration|Namespace|NetworkPolicy|Node|PersistentVolume|PersistentVolumeClaim|Pod|PodDisruptionBudget|PodList|PodTemplate|PodTemplateList|PriorityClass|ReplicaSet|ReplicationController|ResourceQuota|Role|RoleBinding|RuntimeClass|Secret|Service|ServiceAccount|StatefulSet|StorageClass|ValidatingAdmissionPolicy|ValidatingWebhookConfiguration|Volume|VolumeAttachment)s?'
+  - Kubernetes
+  - Docker
+  - Linux
+  - Windows
+  - macOS
+  - Helm
+  - Hugo
+  - Dashboard
+  - GitHub
+  - Git
+  - SIG
+  - Docs
+  - Alpha
+  - Beta
+  - Stable
+  - I
+
+tests:
+  - name: fires
+    input: |
+      ## Extend Kubectl With Plugins
+    want: |
+      1:4:Kubernetes.Headings:Use sentence case for the heading 'Extend Kubectl With Plugins'.
+  - name: kinds keep their case
+    input: |
+      ## Rolling Back a Deployment
+    want: |
+      1:4:Kubernetes.Headings:Use sentence case for the heading 'Rolling Back a Deployment'.
+  - name: clean
+    input: |
+      ## Extend kubectl with plugins
+
+      ### Create a PersistentVolume on Windows with Kubernetes
+
+      ## ConfigMaps and Pods
+    want: ""

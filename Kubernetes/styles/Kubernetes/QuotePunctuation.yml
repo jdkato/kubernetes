@@ -1,0 +1,21 @@
+# The docs follow the international standard: a period or comma that is not
+# part of a quoted word goes outside the closing quotation mark.
+extends: existence
+message: "Put '%s' outside the closing quotation mark."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-the-international-standard-for-punctuation-inside-quotes
+level: warning
+nonword: true
+tokens:
+  - '(?<=["“]\w[\w ''-]{0,30})[.,](?=["”])'
+
+tests:
+  - name: fires
+    input: |
+      Events have an associated "stage." The copy is called a "fork," not a clone.
+    want: |
+      1:33:Kubernetes.QuotePunctuation:Put '.' outside the closing quotation mark.
+      1:62:Kubernetes.QuotePunctuation:Put ',' outside the closing quotation mark.
+  - name: clean
+    input: |
+      Events have an associated "stage". The copy is called a "fork", not a clone.
+    want: ""

@@ -1,0 +1,22 @@
+# "In order to" says what "to" says, in three words.
+extends: substitution
+message: "Use '%s' instead of '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-simple-and-direct-language
+level: warning
+ignorecase: false
+action:
+  name: replace
+swap:
+  In order to: To
+  in order to: to
+
+tests:
+  - name: fires
+    input: |
+      In order to create a ReplicaSet, apply the manifest.
+    want: |
+      1:1:Kubernetes.InOrderTo:Use 'To' instead of 'In order to'.
+  - name: clean
+    input: |
+      To create a ReplicaSet, apply the manifest.
+    want: ""

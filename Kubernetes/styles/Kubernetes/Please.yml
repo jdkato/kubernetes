@@ -1,0 +1,21 @@
+# "Please" is an unnecessary phrase in an instruction.
+extends: existence
+message: "Remove '%s'. Give the instruction directly."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-simple-and-direct-language
+level: warning
+ignorecase: true
+action:
+  name: remove
+tokens:
+  - please
+
+tests:
+  - name: fires
+    input: |
+      Please see the configuration file.
+    want: |
+      1:1:Kubernetes.Please:Remove 'Please'. Give the instruction directly.
+  - name: clean
+    input: |
+      See the configuration file.
+    want: ""

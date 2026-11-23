@@ -1,0 +1,39 @@
+# The English docs use US spelling. These are the British forms most
+# common in technical writing.
+extends: substitution
+message: "Use the US spelling '%s' instead of '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#language
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  '(behavi|col|fav|hon|neighb|flav)our(s|ed|ing|able|ite|ites)?': $1or$2
+  '(initiali|optimi|customi|seriali|authori|organi|recogni|normali|prioriti|synchroni|utili|minimi|maximi|virtuali|containeri|standardi|summari|categori|visuali|parameteri|tokeni|finali|speciali|memori|emphasi|analy)s(e|es|ed|ing|ation|ations|er|ers)': $1z$2
+  '(cent|met|lit)re(s?)': $1er$2
+  # Fibre Channel is the standard's own name.
+  'fibre(?! Channel)': fiber
+  'fibres': fibers
+  'catalogue(s?)': catalog$1
+  'licence(s?)': license$1
+  'defence(s?)': defense$1
+  'artefact(s?)': artifact$1
+  'programme(s?)': program$1
+  'grey': gray
+  '(label|model|signal)l(ed|ing)': $1$2
+  '(judg|acknowledg)ement(s?)': $1ment$2
+
+tests:
+  - name: fires
+    input: |
+      The default behaviour is to serialise the catalogue, labelled by licence.
+    want: |
+      1:13:Kubernetes.Spelling:Use the US spelling 'behavior' instead of 'behaviour'.
+      1:29:Kubernetes.Spelling:Use the US spelling 'serialize' instead of 'serialise'.
+      1:43:Kubernetes.Spelling:Use the US spelling 'catalog' instead of 'catalogue'.
+      1:54:Kubernetes.Spelling:Use the US spelling 'labeled' instead of 'labelled'.
+      1:66:Kubernetes.Spelling:Use the US spelling 'license' instead of 'licence'.
+  - name: clean
+    input: |
+      The default behavior is to serialize the catalog, labeled by license. Read the analysis of Fibre Channel.
+    want: ""

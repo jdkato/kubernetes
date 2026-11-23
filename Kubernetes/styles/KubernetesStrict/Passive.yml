@@ -1,0 +1,17 @@
+# The active voice says who acts. Use the passive only when the active
+# reads awkwardly.
+extends: Std.Grammar.PassiveVoice
+message: "'%s' looks passive. Say who acts, unless that reads awkwardly."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-active-voice
+level: suggestion
+
+tests:
+  - name: fires
+    input: |
+      The replica count is specified in the YAML file.
+    want: |
+      1:19:KubernetesStrict.Passive:'is specified' looks passive. Say who acts, unless that reads awkwardly.
+  - name: clean
+    input: |
+      The YAML file specifies the replica count.
+    want: ""

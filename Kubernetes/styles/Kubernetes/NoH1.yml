@@ -1,0 +1,25 @@
+# Hugo renders the front matter title as the page's first-level heading. A
+# second one in the body breaks the outline.
+extends: existence
+message: "Remove the first-level heading '%s'. Set the title in the front matter."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#headings
+level: warning
+scope: heading.h1
+nonword: true
+tokens:
+  - '^.+'
+
+tests:
+  - name: fires
+    input: |
+      # Install kubectl
+
+      Text.
+    want: |
+      1:3:Kubernetes.NoH1:Remove the first-level heading 'Install kubectl'. Set the title in the front matter.
+  - name: clean
+    input: |
+      ## Install kubectl
+
+      Text.
+    want: ""

@@ -1,0 +1,26 @@
+# File names, directories, and paths are code: `envars.yaml`, `/docs`.
+# Text inside code spans is not prose, so only bare names are reported.
+extends: existence
+message: "Format '%s' as code."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-code-style-for-filenames-directories-and-paths
+level: warning
+nonword: true
+tokens:
+  - '(?<![/\w.="-])[\w-][\w.-]*\.(?:ya?ml|json|md|sh|conf|cfg|txt|toml|ini|go|py|log|pem|crt|csr|key|csv|tar|gz|zip)\b'
+  - '(?<![\w.:/<>`(="-])/[\w._-]+/[\w./_-]*'
+
+tests:
+  - name: fires
+    input: |
+      Open the envars.yaml file. Go to the /docs/tutorials directory.
+    want: |
+      1:10:Kubernetes.FilePaths:Format 'envars.yaml' as code.
+      1:38:Kubernetes.FilePaths:Format '/docs/tutorials' as code.
+  - name: names that are not files
+    input: |
+      Use TCP and/or UDP. Read kubernetes.io/docs for Node.js.
+    want: ""
+  - name: clean
+    input: |
+      Open the `envars.yaml` file. Go to the `/docs/tutorials` directory.
+    want: ""

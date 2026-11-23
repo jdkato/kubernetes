@@ -1,0 +1,24 @@
+# Example names carry context. Placeholders such as foo and baz tell the
+# reader nothing.
+extends: existence
+message: "Replace '%s' with a name that has context."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#code-style-inline-code
+level: suggestion
+scope: raw
+tokens:
+  - foo
+  - foobar
+  - baz
+  - qux
+  - quux
+
+tests:
+  - name: fires
+    input: |
+      Run `kubectl create namespace foo`.
+    want: |
+      1:31:Kubernetes.MeaningfulNames:Replace 'foo' with a name that has context.
+  - name: clean
+    input: |
+      Run `kubectl create namespace frontend`, then open the progress bar.
+    want: ""

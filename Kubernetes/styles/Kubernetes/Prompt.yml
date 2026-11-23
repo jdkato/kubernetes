@@ -1,0 +1,32 @@
+# Commands are shown without a prompt, so a reader can copy them as they
+# are. Output belongs in its own block.
+extends: existence
+message: "Remove the '$ ' prompt from the command."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#don-t-include-the-command-prompt
+level: warning
+scope: raw
+nonword: true
+action:
+  name: remove
+tokens:
+  - '(?<=^[ \t]*```(?:shell|bash|sh|zsh)[^\n]*\n(?:[ \t]*(?!```)[^\n]*\n)*?[ \t]*)\$ '
+
+tests:
+  - name: fires
+    input: |
+      ```shell
+      $ kubectl get pods
+      ```
+    want: |
+      2:1:Kubernetes.Prompt:Remove the '$ ' prompt from the command.
+  - name: clean
+    input: |
+      ```shell
+      kubectl get pods
+      ```
+
+      ```console
+      $ kubectl get pods
+      NAME    READY
+      ```
+    want: ""

@@ -1,0 +1,28 @@
+# API kinds are written verbatim, without code formatting, so they read as
+# names and can take a possessive.
+extends: existence
+message: "Write the API kind '%s' without code formatting."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#api-resource-names
+level: warning
+# Read in the source, so that a code span that is a link's whole text (the
+# convention for API reference links) can be told apart.
+scope: raw
+nonword: true
+tokens:
+  - '(?<=(?<!\[)`)(?:APIService|CSIDriver|CSINode|CertificateSigningRequest|ClusterRole|ClusterRoleBinding|ConfigMap|ControllerRevision|CronJob|CustomResourceDefinition|DaemonSet|Deployment|EndpointSlice|Endpoints|Event|ExecAction|HorizontalPodAutoscaler|Ingress|IngressClass|Job|Lease|LimitRange|MutatingWebhookConfiguration|Namespace|NetworkPolicy|Node|PersistentVolume|PersistentVolumeClaim|Pod|PodDisruptionBudget|PodList|PodTemplate|PodTemplateList|PriorityClass|ReplicaSet|ReplicationController|ResourceQuota|Role|RoleBinding|RuntimeClass|Secret|Service|ServiceAccount|StatefulSet|StorageClass|ValidatingAdmissionPolicy|ValidatingWebhookConfiguration|Volume|VolumeAttachment)(?=`(?!\]))'
+
+tests:
+  - name: fires
+    input: |
+      The kubelet on each node acquires a `Lease`. A `PersistentVolume` represents storage.
+    want: |
+      1:38:Kubernetes.APIKindCode:Write the API kind 'Lease' without code formatting.
+      1:49:Kubernetes.APIKindCode:Write the API kind 'PersistentVolume' without code formatting.
+  - name: clean
+    input: |
+      A PersistentVolume represents storage. Run `kubectl get pods`, and set `kind: Pod`.
+    want: ""
+  - name: API reference links
+    input: |
+      * [`PersistentVolume`](/docs/reference/kubernetes-api/)
+    want: ""

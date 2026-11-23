@@ -1,0 +1,23 @@
+# Number every ordered list item "1." and let the renderer count, so that
+# inserting a step doesn't renumber the rest.
+extends: existence
+message: "Use '1.' for every ordered list item, not '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#lists
+level: suggestion
+scope: raw
+nonword: true
+tokens:
+  - '(?m)^[ \t]*(?:[2-9]|[1-9]\d+)\.(?=[ \t])'
+
+tests:
+  - name: fires
+    input: |
+      1. Install.
+      2. Configure.
+    want: |
+      2:1:Kubernetes.ListNumbers:Use '1.' for every ordered list item, not '2.'.
+  - name: clean
+    input: |
+      1. Install.
+      1. Configure.
+    want: ""

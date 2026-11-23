@@ -1,0 +1,23 @@
+# "We" leaves the reader unsure whether they are included. Address the
+# reader as "you", or name the subject. "US" is not "us".
+extends: Std.Usage.FirstPersonPlural
+message: "Avoid '%s'. Address the reader as 'you', or name who acts."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#avoid-using-we
+level: warning
+tokens-:
+  - us
+tokens+:
+  - '(?-i:[Uu]s)'
+
+tests:
+  - name: fires
+    input: |
+      In version 1.4, we have added a field. Let us know what our users think.
+    want: |
+      1:17:Kubernetes.We:Avoid 'we'. Address the reader as 'you', or name who acts.
+      1:44:Kubernetes.We:Avoid 'us'. Address the reader as 'you', or name who acts.
+      1:57:Kubernetes.We:Avoid 'our'. Address the reader as 'you', or name who acts.
+  - name: clean
+    input: |
+      Version 1.4 adds a field. The docs use US English.
+    want: ""

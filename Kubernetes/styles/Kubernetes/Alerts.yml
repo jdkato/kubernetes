@@ -1,0 +1,25 @@
+# The note, caution, and warning shortcodes still work, but new content uses
+# the alert shortcode with a color and a title.
+extends: existence
+message: "Use the 'alert' shortcode instead of '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#shortcodes
+level: suggestion
+scope: raw
+nonword: true
+tokens:
+  - '\{\{[<%]\s*(?:note|caution|warning)\s*[>%]\}\}'
+
+tests:
+  - name: fires
+    input: |
+      {{< note >}}
+      Grease the pan.
+      {{< /note >}}
+    want: |
+      1:1:Kubernetes.Alerts:Use the 'alert' shortcode instead of '{{< note >}}'.
+  - name: clean
+    input: |
+      {{< alert color="info" title="Note" >}}
+      Grease the pan.
+      {{< /alert >}}
+    want: ""

@@ -1,0 +1,21 @@
+# Interface elements are bold, not quoted: Click **Fork**.
+extends: existence
+message: "Make the interface element in '%s' bold instead of quoting it."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-bold-for-user-interface-elements
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:click|select|choose|press|tap)(?: on)? ["“][^"”\n]{1,40}["”]'
+
+tests:
+  - name: fires
+    input: |
+      Click "Fork". Then select "Other".
+    want: |
+      1:1:Kubernetes.UIElements:Make the interface element in 'Click "Fork"' bold instead of quoting it.
+      1:20:Kubernetes.UIElements:Make the interface element in 'select "Other"' bold instead of quoting it.
+  - name: clean
+    input: |
+      Click **Fork**. Then select **Other**.
+    want: ""

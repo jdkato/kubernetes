@@ -1,0 +1,23 @@
+# Name the component by what it is. kube-apiserver keeps its name; a bare
+# "apiserver" becomes "API server".
+extends: substitution
+message: "Use '%s' instead of '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-a-general-descriptor-over-a-component-name
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  '(?<![\w-])apiserver(s?)(?![\w-])': API server$1
+
+tests:
+  - name: fires
+    input: |
+      The apiserver offers an OpenAPI spec. Aggregated APIs are subordinate APIServers.
+    want: |
+      1:5:Kubernetes.APIServer:Use 'API server' instead of 'apiserver'.
+      1:71:Kubernetes.APIServer:Use 'API servers' instead of 'APIServers'.
+  - name: clean
+    input: |
+      The Kubernetes API server offers an OpenAPI spec. Run kube-apiserver with the flag.
+    want: ""

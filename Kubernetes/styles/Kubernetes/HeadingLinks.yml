@@ -1,0 +1,22 @@
+# Links belong in the body, not in headings.
+extends: existence
+message: "Move the link out of the heading; put it in the body."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#headings
+level: warning
+scope: raw
+nonword: true
+tokens:
+  - '(?m)^#{1,6}[ \t][^\n]*?(?:\]\(|<a\s)'
+
+tests:
+  - name: fires
+    input: |
+      ## See [the API](/docs/reference/)
+    want: |
+      1:1:Kubernetes.HeadingLinks:Move the link out of the heading; put it in the body.
+  - name: clean
+    input: |
+      ## The API
+
+      See [the API reference](/docs/reference/).
+    want: ""

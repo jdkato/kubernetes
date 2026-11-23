@@ -1,0 +1,30 @@
+# String and integer field values are plain text: no quotes and no code
+# formatting. Quote a value only when it could be mistaken for an API kind.
+extends: existence
+message: "Write the field value '%s' as plain text."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-normal-style-for-string-and-integer-field-values
+level: suggestion
+nonword: true
+# Code spans are masked in prose; the source still has them.
+scope: raw
+tokens:
+  # The source is wrapped, so the sentence can break anywhere.
+  - '(?<=\bvalue of\s[^.]{1,80}\bto\s)(?:"[^"\n]+"|`\d+`)'
+
+tests:
+  - name: fires
+    input: |
+      Set the value of `imagePullPolicy` to "Always". Set the value of the `replicas` field to `2`.
+    want: |
+      1:39:Kubernetes.FieldValues:Write the field value '"Always"' as plain text.
+      1:90:Kubernetes.FieldValues:Write the field value '`2`' as plain text.
+  - name: wrapped
+    input: |
+      Set the value of
+      `imagePullPolicy` to "Always".
+    want: |
+      2:22:Kubernetes.FieldValues:Write the field value '"Always"' as plain text.
+  - name: clean
+    input: |
+      Set the value of `imagePullPolicy` to Always. Set the value of the `replicas` field to 2.
+    want: ""

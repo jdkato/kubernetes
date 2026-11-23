@@ -1,0 +1,158 @@
+# API kinds are one UpperCamelCase word. Split ("Config Map"), camelCase
+# ("configMap"), and lowercase kinds named as objects ("the volume object")
+# all hide which kind is meant.
+extends: substitution
+message: "Write the API kind as '%s', not '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-upper-camel-case-for-api-objects
+level: warning
+# Page titles use title case, so a split kind there names the concept.
+scope: text & ~frontmatter
+ignorecase: false
+action:
+  name: replace
+swap:
+  # A lookbehind and a capture group can't share a key, so the plural is its own.
+  '(?<=[a-z,] )Horizontal pod autoscaler(?!s)': HorizontalPodAutoscaler
+  '(?<=[a-z,] )Horizontal pod autoscalers': HorizontalPodAutoscalers
+  'Persistent Volume Claim(s?)': PersistentVolumeClaim$1
+  'Horizontal Pod Autoscaler(s?)': HorizontalPodAutoscaler$1
+  'Pod Disruption Budget(s?)': PodDisruptionBudget$1
+  'Pod Template List(s?)': PodTemplateList$1
+  'Cluster Role Binding(s?)': ClusterRoleBinding$1
+  'Custom Resource Definition(s?)': CustomResourceDefinition$1
+  'Certificate Signing Request(s?)': CertificateSigningRequest$1
+  'Mutating Webhook Configuration(s?)': MutatingWebhookConfiguration$1
+  'Validating Webhook Configuration(s?)': ValidatingWebhookConfiguration$1
+  'Validating Admission Policy(s?)': ValidatingAdmissionPolicy$1
+  'Config Map(s?)': ConfigMap$1
+  'Stateful Set(s?)': StatefulSet$1
+  'Daemon Set(s?)': DaemonSet$1
+  'Replica Set(s?)': ReplicaSet$1
+  'Replication Controller(s?)': ReplicationController$1
+  'Persistent Volume(s?)': PersistentVolume$1
+  'Storage Class(s?)': StorageClass$1
+  'Volume Attachment(s?)': VolumeAttachment$1
+  'Cron Job(s?)': CronJob$1
+  'Pod Template(s?)': PodTemplate$1
+  'Pod List(s?)': PodList$1
+  'Service Account(s?)': ServiceAccount$1
+  'Network Policy(s?)': NetworkPolicy$1
+  'Endpoint Slice(s?)': EndpointSlice$1
+  'Ingress Class(s?)': IngressClass$1
+  'Resource Quota(s?)': ResourceQuota$1
+  'Limit Range(s?)': LimitRange$1
+  'Role Binding(s?)': RoleBinding$1
+  'Cluster Role(s?)': ClusterRole$1
+  'Priority Class(s?)': PriorityClass$1
+  'Runtime Class(s?)': RuntimeClass$1
+  'Controller Revision(s?)': ControllerRevision$1
+  'persistentVolumeClaim(s?)': PersistentVolumeClaim$1
+  'horizontalPodAutoscaler(s?)': HorizontalPodAutoscaler$1
+  'podDisruptionBudget(s?)': PodDisruptionBudget$1
+  'podTemplateList(s?)': PodTemplateList$1
+  'clusterRoleBinding(s?)': ClusterRoleBinding$1
+  'customResourceDefinition(s?)': CustomResourceDefinition$1
+  'certificateSigningRequest(s?)': CertificateSigningRequest$1
+  'mutatingWebhookConfiguration(s?)': MutatingWebhookConfiguration$1
+  'validatingWebhookConfiguration(s?)': ValidatingWebhookConfiguration$1
+  'validatingAdmissionPolicy(s?)': ValidatingAdmissionPolicy$1
+  'configMap(s?)': ConfigMap$1
+  'statefulSet(s?)': StatefulSet$1
+  'daemonSet(s?)': DaemonSet$1
+  'replicaSet(s?)': ReplicaSet$1
+  'replicationController(s?)': ReplicationController$1
+  'persistentVolume(s?)': PersistentVolume$1
+  'storageClass(s?)': StorageClass$1
+  'volumeAttachment(s?)': VolumeAttachment$1
+  'cronJob(s?)': CronJob$1
+  'podTemplate(s?)': PodTemplate$1
+  'podList(s?)': PodList$1
+  'serviceAccount(s?)': ServiceAccount$1
+  'networkPolicy(s?)': NetworkPolicy$1
+  'endpointSlice(s?)': EndpointSlice$1
+  'ingressClass(s?)': IngressClass$1
+  'resourceQuota(s?)': ResourceQuota$1
+  'limitRange(s?)': LimitRange$1
+  'roleBinding(s?)': RoleBinding$1
+  'clusterRole(s?)': ClusterRole$1
+  'priorityClass(s?)': PriorityClass$1
+  'runtimeClass(s?)': RuntimeClass$1
+  'controllerRevision(s?)': ControllerRevision$1
+  'persistent volume claim(?= (?:objects?|API)\b)': PersistentVolumeClaim
+  'horizontal pod autoscaler(?= (?:objects?|API)\b)': HorizontalPodAutoscaler
+  'pod disruption budget(?= (?:objects?|API)\b)': PodDisruptionBudget
+  'pod template list(?= (?:objects?|API)\b)': PodTemplateList
+  'cluster role binding(?= (?:objects?|API)\b)': ClusterRoleBinding
+  'custom resource definition(?= (?:objects?|API)\b)': CustomResourceDefinition
+  'certificate signing request(?= (?:objects?|API)\b)': CertificateSigningRequest
+  'mutating webhook configuration(?= (?:objects?|API)\b)': MutatingWebhookConfiguration
+  'validating webhook configuration(?= (?:objects?|API)\b)': ValidatingWebhookConfiguration
+  'validating admission policy(?= (?:objects?|API)\b)': ValidatingAdmissionPolicy
+  'config map(?= (?:objects?|API)\b)': ConfigMap
+  'stateful set(?= (?:objects?|API)\b)': StatefulSet
+  'daemon set(?= (?:objects?|API)\b)': DaemonSet
+  'replica set(?= (?:objects?|API)\b)': ReplicaSet
+  'replication controller(?= (?:objects?|API)\b)': ReplicationController
+  'persistent volume(?= (?:objects?|API)\b)': PersistentVolume
+  'storage class(?= (?:objects?|API)\b)': StorageClass
+  'volume attachment(?= (?:objects?|API)\b)': VolumeAttachment
+  'cron job(?= (?:objects?|API)\b)': CronJob
+  'pod template(?= (?:objects?|API)\b)': PodTemplate
+  'pod list(?= (?:objects?|API)\b)': PodList
+  'service account(?= (?:objects?|API)\b)': ServiceAccount
+  'network policy(?= (?:objects?|API)\b)': NetworkPolicy
+  'endpoint slice(?= (?:objects?|API)\b)': EndpointSlice
+  'ingress class(?= (?:objects?|API)\b)': IngressClass
+  'resource quota(?= (?:objects?|API)\b)': ResourceQuota
+  'limit range(?= (?:objects?|API)\b)': LimitRange
+  'role binding(?= (?:objects?|API)\b)': RoleBinding
+  'cluster role(?= (?:objects?|API)\b)': ClusterRole
+  'priority class(?= (?:objects?|API)\b)': PriorityClass
+  'runtime class(?= (?:objects?|API)\b)': RuntimeClass
+  'controller revision(?= (?:objects?|API)\b)': ControllerRevision
+  'pod(?= (?:objects?|API)\b)': Pod
+  'role(?= (?:objects?|API)\b)': Role
+  'deployment(?= (?:objects?|API)\b)': Deployment
+  'service(?= (?:objects?|API)\b)': Service
+  'secret(?= (?:objects?|API)\b)': Secret
+  'volume(?= (?:objects?|API)\b)': Volume
+  'node(?= (?:objects?|API)\b)': Node
+  'namespace(?= (?:objects?|API)\b)': Namespace
+  'job(?= (?:objects?|API)\b)': Job
+  'lease(?= (?:objects?|API)\b)': Lease
+  'event(?= (?:objects?|API)\b)': Event
+  'ingress(?= (?:objects?|API)\b)': Ingress
+  'endpoints(?= (?:objects?|API)\b)': Endpoints
+
+tests:
+  - name: split kinds
+    input: |
+      A Pod Template List holds templates. Every Config Map lives in a namespace.
+    want: |
+      1:3:Kubernetes.APIObjects:Write the API kind as 'PodTemplateList', not 'Pod Template List'.
+      1:44:Kubernetes.APIObjects:Write the API kind as 'ConfigMap', not 'Config Map'.
+  - name: camel case and lowercase objects
+    input: |
+      Every configMap object is namespaced. The volume object has a field. Use the secret API.
+    want: |
+      1:7:Kubernetes.APIObjects:Write the API kind as 'ConfigMap', not 'configMap'.
+      1:43:Kubernetes.APIObjects:Write the API kind as 'Volume', not 'volume'.
+      1:78:Kubernetes.APIObjects:Write the API kind as 'Secret', not 'secret'.
+  - name: plurals keep their s
+    input: |
+      The Horizontal pod autoscaler scales Stateful Sets.
+    want: |
+      1:5:Kubernetes.APIObjects:Write the API kind as 'HorizontalPodAutoscaler', not 'Horizontal pod autoscaler'.
+      1:38:Kubernetes.APIObjects:Write the API kind as 'StatefulSets', not 'Stateful Sets'.
+  - name: page titles
+    input: |
+      ---
+      title: Persistent Volumes
+      ---
+
+      A PersistentVolume holds data.
+    want: ""
+  - name: clean
+    input: |
+      A PodTemplateList holds templates. Every ConfigMap object is namespaced. A horizontal pod autoscaler scales pods, and node resources run out.
+    want: ""

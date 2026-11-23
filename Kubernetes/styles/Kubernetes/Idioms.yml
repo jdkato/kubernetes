@@ -1,0 +1,51 @@
+# Idioms and jargon that a reader with English as a second language reads
+# literally. Say what is meant.
+extends: substitution
+message: "'%[2]s' is an idiom. Say it plainly: %[1]s."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#avoid-jargon-and-idioms
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  under the hood: internally
+  behind the scenes: internally
+  turn(?:s|ed|ing)? up (?:a|an|the|your|new) (?:new )?cluster: create a cluster
+  turn(?:s|ed|ing)? down (?:a|an|the|your) cluster: delete the cluster
+  out of the box: by default
+  on the fly: at runtime
+  (?:a )?piece of cake: easy
+  low[- ]hanging fruit: easy improvements
+  silver bullet: complete solution
+  rule of thumb: guideline
+  (?:a )?heads[- ]up: a notice
+  ballpark (?:figure|estimate|number): rough estimate
+  (?:it's not|isn't|not) rocket science: is not difficult
+  bells and whistles: extra features
+  kill two birds with one stone: solve two problems at once
+  keep an eye on: monitor
+  up and running: running
+  in a nutshell: in short
+  at the end of the day: ultimately
+  the bottom line: the result
+  boils? down to: comes down to|is
+  (?:a )?no[- ]brainer: an easy decision
+  from scratch: from the beginning
+  first[- ]class citizen: fully supported
+  (?:a )?deep[- ]dive: a detailed look
+  touch(?:es|ed|ing)? base: talk
+  in the wild: in use
+  the whole nine yards: everything
+
+tests:
+  - name: fires
+    input: |
+      Under the hood, the scheduler works out of the box. Turn up a new cluster.
+    want: |
+      1:1:Kubernetes.Idioms:'Under the hood' is an idiom. Say it plainly: 'internally'.
+      1:37:Kubernetes.Idioms:'out of the box' is an idiom. Say it plainly: 'by default'.
+      1:53:Kubernetes.Idioms:'Turn up a new cluster' is an idiom. Say it plainly: 'create a cluster'.
+  - name: clean
+    input: |
+      Internally, the scheduler works by default. Create a new cluster.
+    want: ""

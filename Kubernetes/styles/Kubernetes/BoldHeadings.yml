@@ -1,0 +1,29 @@
+# A paragraph of bold text alone is a heading in disguise. Use a heading,
+# which assistive technology can navigate.
+extends: existence
+message: "Use a heading instead of the bold line '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#headings
+level: suggestion
+scope: raw
+nonword: true
+tokens:
+  - '(?m)(?<=(?:\A|\n\n))\*\*[^*\n]+\*\*:?(?=[ \t]*(?:\n\n|\n?\z))'
+
+tests:
+  - name: fires
+    input: |
+      Some text.
+
+      **Configure the node**
+
+      More text.
+    want: |
+      3:1:Kubernetes.BoldHeadings:Use a heading instead of the bold line '**Configure the node**'.
+  - name: clean
+    input: |
+      Some text.
+
+      ## Configure the node
+
+      Click **Save** to continue.
+    want: ""

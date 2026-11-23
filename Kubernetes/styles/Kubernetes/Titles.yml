@@ -1,0 +1,58 @@
+# Page titles in the front matter use title case; headings in the body use
+# sentence case.
+extends: capitalization
+message: "Use title case for the page title '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#headings
+level: warning
+scope: text.frontmatter.title
+match: $title
+style: Chicago
+# A title is a few words; one lowercase word is already wrong.
+threshold: 1
+# Tool names keep their lowercase.
+exceptions:
+  - kubectl
+  - kubeadm
+  - kubelet
+  - minikube
+  - etcd
+  - kube-proxy
+  - kube-scheduler
+  - kube-apiserver
+  - kube-controller-manager
+
+tests:
+  - name: fires
+    input: |
+      ---
+      title: Kubernetes API server bypass risks
+      ---
+
+      Text.
+    want: |
+      2:8:Kubernetes.Titles:Use title case for the page title 'Kubernetes API server bypass risks'.
+  - name: one lowercase word
+    input: |
+      ---
+      title: Good practices for Kubernetes Secrets
+      ---
+
+      Text.
+    want: |
+      2:8:Kubernetes.Titles:Use title case for the page title 'Good practices for Kubernetes Secrets'.
+  - name: clean
+    input: |
+      ---
+      title: Kubernetes API Server Bypass Risks
+      ---
+
+      Text.
+    want: ""
+  - name: tool names
+    input: |
+      ---
+      title: Installing kubeadm
+      ---
+
+      Text.
+    want: ""

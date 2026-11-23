@@ -1,0 +1,22 @@
+# Links are written in Markdown, and they open in the same tab.
+extends: existence
+message: "Write '%s' as a Markdown link that opens in the same tab."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#links
+level: warning
+scope: raw
+nonword: true
+tokens:
+  - '<a\s+href='
+  - '\]\([^)\n]*\)\{[^}\n]*target='
+
+tests:
+  - name: fires
+    input: |
+      Visit <a href="/docs/">the docs</a> or the [example website](https://example.com){target="_blank"}.
+    want: |
+      1:7:Kubernetes.HTMLLinks:Write '<a href=' as a Markdown link that opens in the same tab.
+      1:60:Kubernetes.HTMLLinks:Write '](https://example.com){target=' as a Markdown link that opens in the same tab.
+  - name: clean
+    input: |
+      Visit [the docs](/docs/) or the [example website](https://example.com).
+    want: ""

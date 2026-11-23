@@ -1,0 +1,25 @@
+# Plain English instead of Latin abbreviations. The guide keeps "etc.", so
+# the Std entries for it are dropped.
+extends: Std.Abbreviations.Latin
+message: "Use '%s' instead of '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#avoid-latin-phrases
+level: warning
+swap-:
+  - '\betc(?=\.(?:\s+(?-i:[A-Z])|\s*$))'
+  - '\betc\.(?=[\s,;]|$)'
+
+tests:
+  - name: fires
+    input: |
+      Use a controller, e.g., a Deployment, i.e. anything that manages Pods.
+    want: |
+      1:19:Kubernetes.Latin:Use 'for example' instead of 'e.g.'.
+      1:39:Kubernetes.Latin:Use 'that is' instead of 'i.e.'.
+  - name: etc is allowed
+    input: |
+      Pods, Services, Jobs, etc. all have metadata.
+    want: ""
+  - name: clean
+    input: |
+      Use a controller, for example, a Deployment.
+    want: ""

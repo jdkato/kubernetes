@@ -1,0 +1,27 @@
+# Words that assume the task is easy for the reader. They add nothing, and
+# a reader who finds it hard feels worse for it.
+extends: existence
+message: "Remove '%s'. It assumes a level of understanding."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#avoid-words-that-assume-a-specific-level-of-understanding
+level: warning
+ignorecase: true
+tokens:
+  - just(?!-in-time)
+  - simply
+  - easy
+  - easily
+  - simple
+
+tests:
+  - name: fires
+    input: |
+      Simply run the container. You can easily remove it with just one command in these simple steps.
+    want: |
+      1:1:Kubernetes.Simple:Remove 'Simply'. It assumes a level of understanding.
+      1:35:Kubernetes.Simple:Remove 'easily'. It assumes a level of understanding.
+      1:57:Kubernetes.Simple:Remove 'just'. It assumes a level of understanding.
+      1:83:Kubernetes.Simple:Remove 'simple'. It assumes a level of understanding.
+  - name: clean
+    input: |
+      Run the container. You can remove it with one command, just-in-time.
+    want: ""

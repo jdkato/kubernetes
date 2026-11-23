@@ -1,0 +1,21 @@
+# Keep paragraphs under six sentences.
+extends: metric
+message: "This paragraph has %s sentences. Keep it under six."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#paragraphs
+level: suggestion
+scope: paragraph
+formula: sentences
+condition: ">= 6"
+
+tests:
+  - name: fires
+    input: |
+      Pods run containers. Nodes run Pods. The scheduler places Pods. The kubelet starts them. The API server stores state. Controllers act on it.
+    want: |
+      1:1:Kubernetes.ParagraphLength:This paragraph has 6.00 sentences. Keep it under six.
+  - name: clean
+    input: |
+      Pods run containers. Nodes run Pods. The scheduler places Pods.
+
+      The kubelet starts them. The API server stores state. Controllers act on it.
+    want: ""

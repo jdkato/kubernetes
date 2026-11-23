@@ -1,0 +1,35 @@
+# The site's word list fixes the spelling of a few terms that drift.
+# Proper names that contain them, such as the Cloud Native Computing
+# Foundation, are left alone.
+extends: substitution
+message: "Use '%s' instead of '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#kubernetes-io-word-list
+level: warning
+ignorecase: false
+action:
+  name: replace
+swap:
+  '([Oo])n[- ]premise(?!s)': $1n-premises
+  '([Cc])loud-native': $1loud native
+  '(?<=[\w,;:)] )Cloud Native(?! Computing| Landscape)': cloud native
+  '([Oo])pen-source': $1pen source
+  '(?<=[\w,;:)] )Open Source(?! Summit| Initiative)': open source
+  '(?<![#/@-])(?:SIG-DOCS|SIG-[Dd]ocs|SIG DOCS|SIG docs|[Ss]ig[- ][Dd]ocs)(?![\w-])': SIG Docs
+
+tests:
+  - name: fires
+    input: |
+      Run it on-premise or on a Cloud Native platform. The open-source tools come from Sig-Docs.
+    want: |
+      1:8:Kubernetes.Terms:Use 'on-premises' instead of 'on-premise'.
+      1:27:Kubernetes.Terms:Use 'cloud native' instead of 'Cloud Native'.
+      1:54:Kubernetes.Terms:Use 'open source' instead of 'open-source'.
+      1:82:Kubernetes.Terms:Use 'SIG Docs' instead of 'Sig-Docs'.
+  - name: proper names and channels
+    input: |
+      The Cloud Native Computing Foundation hosts it. Ask in #sig-docs, or at Open Source Summit.
+    want: ""
+  - name: clean
+    input: |
+      Run it on-premises or on a cloud native platform. Open source tools come from SIG Docs.
+    want: ""

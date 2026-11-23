@@ -1,0 +1,21 @@
+# Link text says where the link goes. "Here" tells a screen reader nothing.
+extends: existence
+message: "Use link text that names its target, not '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#links
+level: warning
+scope: link
+ignorecase: true
+nonword: true
+tokens:
+  - '^\s*(?:click here|here|this|this link|link|read more|more)\s*$'
+
+tests:
+  - name: fires
+    input: |
+      See [here](#check-required-ports) for more details.
+    want: |
+      1:6:Kubernetes.LinkText:Use link text that names its target, not 'here'.
+  - name: clean
+    input: |
+      See [Check required ports](#check-required-ports) for more details.
+    want: ""

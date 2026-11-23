@@ -1,0 +1,25 @@
+# The callout shortcodes render their title as a heading, so the body
+# doesn't repeat it.
+extends: existence
+message: "Remove '%s'. The shortcode already shows the title."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#shortcodes
+level: warning
+scope: raw
+nonword: true
+tokens:
+  - '(?<=(?:title="(?:Note|Caution|Warning)"[^}\n]*[>%]\}\}|\{\{[<%]\s*(?:note|caution|warning)\s*[>%]\}\})\s*)\**(?:Note|Caution|Warning):\**:?'
+
+tests:
+  - name: fires
+    input: |
+      {{< alert color="info" title="Note" >}}
+      **Note:** Grease the pan.
+      {{< /alert >}}
+    want: |
+      2:1:Kubernetes.AlertTitle:Remove '**Note:**'. The shortcode already shows the title.
+  - name: clean
+    input: |
+      {{< alert color="info" title="Note" >}}
+      Grease the pan.
+      {{< /alert >}}
+    want: ""

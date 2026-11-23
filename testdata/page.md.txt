@@ -1,0 +1,51 @@
+fixtures/page.md:2:8:Kubernetes.Titles:Use title case for the page title 'Running stateful workloads'.
+fixtures/page.md:7:3:Kubernetes.NoH1:Remove the first-level heading 'Stateful workloads'. Set the title in the front matter.
+fixtures/page.md:9:15:Kubernetes.We:Avoid 'we'. Address the reader as 'you', or name who acts.
+fixtures/page.md:9:58:Kubernetes.Idioms:'Under the hood' is an idiom. Say it plainly: 'internally'.
+fixtures/page.md:9:76:Kubernetes.APIObjects:Write the API kind as 'StatefulSet', not 'Stateful Set'.
+fixtures/page.md:10:35:Kubernetes.Latin:Use 'that is' instead of 'i.e.'.
+fixtures/page.md:10:76:Kubernetes.Simple:Remove 'simply'. It assumes a level of understanding.
+fixtures/page.md:11:26:Kubernetes.Idioms:'out of the box' is an idiom. Say it plainly: 'by default'.
+fixtures/page.md:11:41:Kubernetes.Terms:Use 'on-premises' instead of 'on-premise'.
+fixtures/page.md:11:78:Kubernetes.Terms:Use 'cloud native' instead of 'Cloud Native'.
+fixtures/page.md:12:20:Kubernetes.Capitalization:Capitalize 'Kubernetes': not 'kubernetes'.
+fixtures/page.md:14:4:Kubernetes.Headings:Use sentence case for the heading 'Before You Begin'.
+fixtures/page.md:16:1:Kubernetes.Please:Remove 'Please'. Give the instruction directly.
+fixtures/page.md:16:29:Kubernetes.APIObjects:Write the API kind as 'PersistentVolumes', not 'Persistent Volumes'.
+fixtures/page.md:16:49:Kubernetes.InOrderTo:Use 'To' instead of 'In order to'.
+fixtures/page.md:17:31:Kubernetes.Dated:'The new StatefulSet feature' will go out of date. Name the version, or drop it.
+fixtures/page.md:17:62:Kubernetes.Dated:'currently' will go out of date. Name the version, or drop it.
+fixtures/page.md:17:75:Kubernetes.Graduation:Write the graduation phase as 'Beta', not 'beta'.
+fixtures/page.md:19:1:Kubernetes.ComponentStart:Don't start a sentence with 'kube-scheduler'. Add 'The' before it.
+fixtures/page.md:19:47:Kubernetes.APIServer:Use 'API server' instead of 'apiserver'.
+fixtures/page.md:20:1:Kubernetes.APIObjects:Write the API kind as 'Volume', not 'volume'.
+fixtures/page.md:20:44:Kubernetes.NewTerms:Italicize the term being defined in 'A "headless Service" is' instead of quoting it.
+fixtures/page.md:21:13:Kubernetes.UIElements:Make the interface element in 'Click "Create"' bold instead of quoting it.
+fixtures/page.md:21:37:KubernetesStrict.Passive:'are done' looks passive. Say who acts, unless that reads awkwardly.
+fixtures/page.md:23:62:KubernetesStrict.PresentTense:Use the present tense instead of 'will', unless the meaning needs it.
+fixtures/page.md:23:67:KubernetesStrict.Passive:'be read' looks passive. Say who acts, unless that reads awkwardly.
+fixtures/page.md:24:21:Kubernetes.FieldNames:Format '"replicas"' as code.
+fixtures/page.md:24:68:Kubernetes.FieldNames:Format 'kube-system' as code.
+fixtures/page.md:25:10:Kubernetes.FilePaths:Format 'web.yaml' as code.
+fixtures/page.md:25:31:Kubernetes.FilePaths:Format '/manifests/stateful' as code.
+fixtures/page.md:26:26:Kubernetes.FieldValues:Write the field value '"Parallel"' as plain text.
+fixtures/page.md:26:43:Kubernetes.APIKindCode:Write the API kind 'StatefulSet' without code formatting.
+fixtures/page.md:27:42:Kubernetes.QuotePunctuation:Put '.' outside the closing quotation mark.
+fixtures/page.md:27:49:Kubernetes.Commands:Format the command '"kubectl apply"' as code instead of quoting it.
+fixtures/page.md:28:1:Kubernetes.ParagraphLength:This paragraph has 9.00 sentences. Keep it under six.
+fixtures/page.md:28:1:Kubernetes.Spelling:Use the US spelling 'behavior' instead of 'behaviour'.
+fixtures/page.md:28:18:Kubernetes.LinkText:Use link text that names its target, not 'here'.
+fixtures/page.md:28:42:Kubernetes.HTMLLinks:Write '<a href=' as a Markdown link that opens in the same tab.
+fixtures/page.md:30:1:Kubernetes.Alerts:Use the 'alert' shortcode instead of '{{< note >}}'.
+fixtures/page.md:31:1:Kubernetes.AlertTitle:Remove '**Note:**'. The shortcode already shows the title.
+fixtures/page.md:31:31:Kubernetes.Future:'coming soon' is a statement about the future. Document what is true now.
+fixtures/page.md:34:1:Kubernetes.HeadingLinks:Move the link out of the heading; put it in the body.
+fixtures/page.md:37:1:Kubernetes.Prompt:Remove the '$ ' prompt from the command.
+fixtures/page.md:41:19:Kubernetes.VersionComments:Remove the comment about other versions; state the version in the page's prerequisites.
+fixtures/page.md:42:18:Kubernetes.TrailingSpaces:Remove the trailing spaces.
+fixtures/page.md:44:9:Kubernetes.MeaningfulNames:Replace 'foo' with a name that has context.
+fixtures/page.md:48:1:Kubernetes.ListNumbers:Use '1.' for every ordered list item, not '2.'.
+fixtures/page.md:50:1:Kubernetes.BoldHeadings:Use a heading instead of the bold line '**Check the result**'.
+fixtures/page.md:53:1:Kubernetes.TableCaption:Add a caption with the table shortcode: {{< table caption="..." >}}.
+fixtures/page.md:56:6:Kubernetes.HeadingDepth:Avoid the deep heading 'Notes' unless it is necessary. Consider splitting the page.
+fixtures/page.md:60:1:Kubernetes.ParagraphLength:This paragraph has 7.00 sentences. Keep it under six.

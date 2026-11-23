@@ -1,0 +1,27 @@
+# A table needs a caption, which assistive technology reads out. Wrap it in
+# the table shortcode with a caption.
+extends: existence
+message: "Add a caption with the table shortcode: {{< table caption=\"...\" >}}."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#tables
+level: suggestion
+scope: raw
+nonword: true
+tokens:
+  - '(?m)(?<!\{\{[<%]\s*table[^\n]*\n[^\n]*\n)^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*\|[-|: \t]*$'
+
+tests:
+  - name: fires
+    input: |
+      Name | Value
+      :--- | :----
+      a    | b
+    want: |
+      2:1:Kubernetes.TableCaption:Add a caption with the table shortcode: {{< table caption="..." >}}.
+  - name: clean
+    input: |
+      {{< table caption="Names and values" >}}
+      Name | Value
+      :--- | :----
+      a    | b
+      {{< /table >}}
+    want: ""

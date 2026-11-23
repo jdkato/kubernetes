@@ -1,0 +1,23 @@
+# Feature graduation phases are written in start case: Alpha, Beta.
+extends: substitution
+message: "Write the graduation phase as '%s', not '%s'."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-start-case-for-enhancement-graduation-phases
+level: warning
+ignorecase: false
+action:
+  name: replace
+swap:
+  '(?<=\b(?:is|are|in|to|as|reached|graduated to|graduates to|promoted to) )alpha(?![\w-])': Alpha
+  '(?<=\b(?:is|are|in|to|as|reached|graduated to|graduates to|promoted to) )beta(?![\w-])': Beta
+
+tests:
+  - name: fires
+    input: |
+      Dynamic Resource Allocation (DRA) is beta. The gate graduated to alpha.
+    want: |
+      1:38:Kubernetes.Graduation:Write the graduation phase as 'Beta', not 'beta'.
+      1:66:Kubernetes.Graduation:Write the graduation phase as 'Alpha', not 'alpha'.
+  - name: clean
+    input: |
+      Dynamic Resource Allocation (DRA) is Beta. Enable the beta API version.
+    want: ""

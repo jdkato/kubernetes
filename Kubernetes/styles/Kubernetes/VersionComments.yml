@@ -1,0 +1,28 @@
+# Examples match the version the page targets. A comment about other
+# versions is easy to get wrong and goes stale.
+extends: existence
+message: "Remove the comment about other versions; state the version in the page's prerequisites."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#versioning-kubernetes-examples
+level: suggestion
+scope: raw
+ignorecase: true
+nonword: true
+tokens:
+  - '(?m)\S[ \t]+#[ \t]*(?:in |on |for )?(?:earlier|older|previous|prior|later|newer|future) (?:versions?|releases?)'
+
+tests:
+  - name: fires
+    input: |
+      ```yaml
+      apiVersion: v1 # earlier versions use v1beta1
+      kind: Pod
+      ```
+    want: |
+      2:14:Kubernetes.VersionComments:Remove the comment about other versions; state the version in the page's prerequisites.
+  - name: clean
+    input: |
+      ```yaml
+      apiVersion: v1
+      kind: Pod
+      ```
+    want: ""

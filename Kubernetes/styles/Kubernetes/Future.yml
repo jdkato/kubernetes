@@ -1,0 +1,31 @@
+# Promises about later releases go stale or go unkept. Deprecations that
+# announce a removal are the exception and are not flagged.
+extends: existence
+message: "'%s' is a statement about the future. Document what is true now."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#avoid-statements-about-the-future
+level: suggestion
+ignorecase: true
+tokens:
+  - coming soon
+  - (?<!(?:remov|deprecat|delet|dropp)\w*[^.]{0,40})in (?:a|an|the) (?:future|upcoming|later|next) (?:release|version)s?
+  - (?<!(?:remov|deprecat|delet|dropp)\w*[^.]{0,40})in the (?:near )?future
+  - will (?:soon )?be (?:added|supported|available|introduced|implemented)
+  - (?:we|the project) (?:plans?|intends?) to
+  - on the roadmap
+
+tests:
+  - name: fires
+    input: |
+      Windows support is coming soon. The field will be added in a future release.
+    want: |
+      1:20:Kubernetes.Future:'coming soon' is a statement about the future. Document what is true now.
+      1:43:Kubernetes.Future:'will be added' is a statement about the future. Document what is true now.
+      1:57:Kubernetes.Future:'in a future release' is a statement about the future. Document what is true now.
+  - name: deprecations are allowed
+    input: |
+      The flag is deprecated and will be removed in a future release.
+    want: ""
+  - name: clean
+    input: |
+      Windows nodes support this field.
+    want: ""

@@ -1,0 +1,24 @@
+# Commands are code, not quoted text: `kubectl apply`.
+extends: existence
+message: "Format the command '%s' as code instead of quoting it."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#code-style-inline-code
+level: warning
+nonword: true
+tokens:
+  - '(?<!=)["“](?:kubectl|kubeadm|kubelet|kube-[\w-]+|minikube|helm|docker|crictl|etcdctl)\b[^"”\n]*["”]'
+
+tests:
+  - name: fires
+    input: |
+      The "kubectl run" command creates a Pod. For declarative management, use "kubectl apply".
+    want: |
+      1:5:Kubernetes.Commands:Format the command '"kubectl run"' as code instead of quoting it.
+      1:74:Kubernetes.Commands:Format the command '"kubectl apply"' as code instead of quoting it.
+  - name: clean
+    input: |
+      The `kubectl run` command creates a Pod.
+    want: ""
+  - name: shortcode attributes
+    input: |
+      Read about the {{<glossary_tooltip term_id="kubelet" text="kubelets">}} first.
+    want: ""

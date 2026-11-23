@@ -1,0 +1,21 @@
+# Field names and namespace names are code, not quoted or bare words.
+extends: existence
+message: "Format '%s' as code."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#use-code-style-for-object-field-names-and-namespaces
+level: warning
+nonword: true
+tokens:
+  - '["“][a-zA-Z][\w.]*["”](?= fields?\b)'
+  - '(?<![\w-])kube-(?:system|public|node-lease)(?![\w-])'
+
+tests:
+  - name: fires
+    input: |
+      Set the "replicas" field. Run it in the kube-system namespace.
+    want: |
+      1:9:Kubernetes.FieldNames:Format '"replicas"' as code.
+      1:41:Kubernetes.FieldNames:Format 'kube-system' as code.
+  - name: clean
+    input: |
+      Set the `replicas` field. Run it in the `kube-system` namespace.
+    want: ""

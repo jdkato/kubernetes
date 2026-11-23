@@ -1,0 +1,39 @@
+# A sentence that opens with a lowercase tool or component name reads as a
+# fragment. Start with "The", as in "The kube-scheduler is ...".
+extends: existence
+message: "Don't start a sentence with '%s'. Add 'The' before it."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#starting-a-sentence-with-a-component-tool-or-component-name
+level: warning
+nonword: true
+scope:
+  - sentence
+  # A code span is masked in prose, so a sentence that opens with one is
+  # found in the source. \A keeps the first token off code lines there.
+  - raw
+tokens:
+  - '\A(?:kube-[a-z-]+|kubectl|kubelet|kubeadm|etcd)\b'
+  - '(?<=(?:\n\n|[.!?][ \t]+|[.!?]\n))`(?:kube-[a-z-]+|kubectl|kubelet|kubeadm|etcd)`'
+
+tests:
+  - name: fires
+    input: |
+      Here it is. kube-scheduler is the default scheduler.
+
+      `kubeadm` tool bootstraps machines.
+    want: |
+      1:13:Kubernetes.ComponentStart:Don't start a sentence with 'kube-scheduler'. Add 'The' before it.
+      3:1:Kubernetes.ComponentStart:Don't start a sentence with '`kubeadm`'. Add 'The' before it.
+  - name: clean
+    input: |
+      Here it is. The kube-scheduler is the default scheduler.
+
+      The `kubeadm` tool bootstraps machines.
+    want: ""
+  - name: code blocks
+    input: |
+      Run this:
+
+      ```shell
+      kubectl get pods
+      ```
+    want: ""

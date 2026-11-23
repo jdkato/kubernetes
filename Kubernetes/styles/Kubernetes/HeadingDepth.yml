@@ -1,0 +1,23 @@
+# Headings at levels 4 through 6 suggest the page should be split.
+extends: existence
+message: "Avoid the deep heading '%s' unless it is necessary. Consider splitting the page."
+link: https://kubernetes.io/docs/contribute/style/style-guide/#headings
+level: suggestion
+scope:
+  - heading.h4
+  - heading.h5
+  - heading.h6
+nonword: true
+tokens:
+  - '^.+'
+
+tests:
+  - name: fires
+    input: |
+      #### Ports
+    want: |
+      1:6:Kubernetes.HeadingDepth:Avoid the deep heading 'Ports' unless it is necessary. Consider splitting the page.
+  - name: clean
+    input: |
+      ### Ports
+    want: ""
