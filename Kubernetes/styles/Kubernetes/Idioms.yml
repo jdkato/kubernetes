@@ -5,13 +5,20 @@ message: "'%[2]s' is an idiom. Say it plainly: %[1]s."
 link: https://kubernetes.io/docs/contribute/style/style-guide/#avoid-jargon-and-idioms
 level: warning
 ignorecase: true
+capitalize: true
 action:
   name: replace
 swap:
   under the hood: internally
   behind the scenes: internally
-  turn(?:s|ed|ing)? up (?:a|an|the|your|new) (?:new )?cluster: create a cluster
-  turn(?:s|ed|ing)? down (?:a|an|the|your) cluster: delete the cluster
+  'turn up (?:a|an|the|your|new) (?:new )?cluster': create a cluster
+  'turns up (?:a|an|the|your|new) (?:new )?cluster': creates a cluster
+  'turned up (?:a|an|the|your|new) (?:new )?cluster': created a cluster
+  'turning up (?:a|an|the|your|new) (?:new )?cluster': creating a cluster
+  'turn down (?:a|an|the|your) cluster': delete the cluster
+  'turns down (?:a|an|the|your) cluster': deletes the cluster
+  'turned down (?:a|an|the|your) cluster': deleted the cluster
+  'turning down (?:a|an|the|your) cluster': deleting the cluster
   out of the box: by default
   on the fly: at runtime
   (?:a )?piece of cake: easy
@@ -28,23 +35,32 @@ swap:
   in a nutshell: in short
   at the end of the day: ultimately
   the bottom line: the result
-  boils? down to: comes down to|is
+  boil down to: come down to
+  boils down to: comes down to|is
   (?:a )?no[- ]brainer: an easy decision
   from scratch: from the beginning
   first[- ]class citizen: fully supported
   (?:a )?deep[- ]dive: a detailed look
-  touch(?:es|ed|ing)? base: talk
+  touch base: talk
+  touches base: talks
+  touched base: talked
+  touching base: talking
   in the wild: in use
   the whole nine yards: everything
 
 tests:
+  - name: keeps the tense
+    input: |
+      We turned up a cluster.
+    want: |
+      1:4:Kubernetes.Idioms:'turned up a cluster' is an idiom. Say it plainly: 'created a cluster'.
   - name: fires
     input: |
       Under the hood, the scheduler works out of the box. Turn up a new cluster.
     want: |
-      1:1:Kubernetes.Idioms:'Under the hood' is an idiom. Say it plainly: 'internally'.
+      1:1:Kubernetes.Idioms:'Under the hood' is an idiom. Say it plainly: 'Internally'.
       1:37:Kubernetes.Idioms:'out of the box' is an idiom. Say it plainly: 'by default'.
-      1:53:Kubernetes.Idioms:'Turn up a new cluster' is an idiom. Say it plainly: 'create a cluster'.
+      1:53:Kubernetes.Idioms:'Turn up a new cluster' is an idiom. Say it plainly: 'Create a cluster'.
   - name: clean
     input: |
       Internally, the scheduler works by default. Create a new cluster.

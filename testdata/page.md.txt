@@ -1,7 +1,7 @@
 fixtures/page.md:2:8:Kubernetes.Titles:Use title case for the page title 'Running stateful workloads'.
 fixtures/page.md:7:3:Kubernetes.NoH1:Remove the first-level heading 'Stateful workloads'. Set the title in the front matter.
 fixtures/page.md:9:15:Kubernetes.We:Avoid 'we'. Address the reader as 'you', or name who acts.
-fixtures/page.md:9:58:Kubernetes.Idioms:'Under the hood' is an idiom. Say it plainly: 'internally'.
+fixtures/page.md:9:58:Kubernetes.Idioms:'Under the hood' is an idiom. Say it plainly: 'Internally'.
 fixtures/page.md:9:76:Kubernetes.APIObjects:Write the API kind as 'StatefulSet', not 'Stateful Set'.
 fixtures/page.md:10:35:Kubernetes.Latin:Use 'that is' instead of 'i.e.'.
 fixtures/page.md:10:76:Kubernetes.Simple:Remove 'simply'. It assumes a level of understanding.

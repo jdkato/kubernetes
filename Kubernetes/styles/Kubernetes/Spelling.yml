@@ -5,6 +5,7 @@ message: "Use the US spelling '%s' instead of '%s'."
 link: https://kubernetes.io/docs/contribute/style/style-guide/#language
 level: warning
 ignorecase: true
+capitalize: true
 action:
   name: replace
 swap:
